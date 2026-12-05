@@ -65,4 +65,4 @@ if __name__ == "__main__":
         }.items()
         if v is not None
     }
-    main(**kwargs)
+    hf_path = main(**kwargs)
