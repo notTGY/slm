@@ -1,7 +1,7 @@
 import os
-from functools import partial
 import re
 import copy
+from functools import partial
 
 import lightning as L
 import torch
@@ -397,9 +397,9 @@ def main(
     eval_model(model, tok, split="val", verbose=True)
 
     trainer.fit(model, train_dataloaders=dl)
-    hf_path = f"hf-checkpoints/hotdog-sft-{trainer.global_step:06d}")
+    hf_path = f"hf-checkpoints/hotdog-sft-{trainer.global_step:06d}"
     model.model.save_pretrained(hf_path)
-    tokenizer.save_pretrained(hf_path)
+    tok.save_pretrained(hf_path)
 
     print("\nAfter training:")
     eval_model(model, tok, split="train", verbose=False)

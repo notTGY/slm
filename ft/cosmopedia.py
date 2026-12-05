@@ -1,6 +1,6 @@
 import os
-from functools import partial
 import json
+from functools import partial
 
 import lightning as L
 from lightning import LightningModule
@@ -172,7 +172,7 @@ def main(max_steps=-1, num_samples=25000, batch_size=2, seq_len=1024, epochs=1, 
     )
 
     trainer.fit(model, train_dataloaders=train_dataloader)
-    hf_path = f"hf-checkpoints/llama-cosmopedia-{trainer.global_step:06d}")
+    hf_path = f"hf-checkpoints/llama-cosmopedia-{trainer.global_step:06d}"
     model.model.save_pretrained(hf_path)
     tokenizer.save_pretrained(hf_path)
     eval_model(model, tokenizer, is_chat=True)
