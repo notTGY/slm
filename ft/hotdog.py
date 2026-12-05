@@ -1,4 +1,5 @@
 import os
+from functools import partial
 import re
 import copy
 
@@ -361,7 +362,7 @@ def main(
         batch_size=batch_size,
         shuffle=True,
         num_workers=7,
-        collate_fn=lambda b: collate(b, tok.pad_token_id),
+        collate_fn=partial(collate, pad_id=tok.pad_token_id),
     )
 
     base_model = AutoModelForCausalLM.from_pretrained(base_model)

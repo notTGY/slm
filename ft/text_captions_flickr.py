@@ -1,5 +1,6 @@
 import ast
 import os
+from functools import partial
 
 import lightning as L
 from lightning import LightningModule
@@ -65,7 +66,7 @@ class Flickr(Dataset):
                 prompt_ids = tokenizer.apply_chat_template(
                     prompt_messages,
                     add_generation_prompt=True,
-                )
+                )["input_ids"]
                 input_ids = tokenizer.apply_chat_template(full_messages)["input_ids"] + [eos_id]
                 is_ok = input_ids[: len(prompt_ids)] == prompt_ids
                 if len(input_ids) > max_length:
@@ -156,7 +157,7 @@ def main(max_steps=-1, num_samples=31014, batch_size=4, seq_len=512, epochs=1, b
         dataset,
         num_workers=7,
         batch_size=batch_size,
-        collate_fn=lambda batch: collate_batch(batch, tokenizer.pad_token_id),
+        collate_fn=partial(collate_batch, pad_token_id=tokenizer.pad_token_id),
     )
 
     _model = AutoModelForCausalLM.from_pretrained(base_model)

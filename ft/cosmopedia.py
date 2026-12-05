@@ -1,4 +1,5 @@
 import os
+from functools import partial
 import json
 
 import lightning as L
@@ -147,7 +148,7 @@ def main(max_steps=-1, num_samples=25000, batch_size=2, seq_len=1024, epochs=1, 
         dataset,
         num_workers=7,
         batch_size=batch_size,
-        collate_fn=lambda batch: collate_batch(batch, tokenizer.pad_token_id),
+        collate_fn=partial(collate_batch, pad_token_id=tokenizer.pad_token_id),
     )
 
     _model = AutoModelForCausalLM.from_pretrained(base_model)
