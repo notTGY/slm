@@ -135,7 +135,7 @@ class LightningTransformer(LightningModule):
         }
 
 
-def main(max_steps=-1, num_samples=25000, batch_size=4, seq_len=512, epochs=1, base_model="mikeoxmaul/zmeeust-baby-l"):
+def main(max_steps=-1, num_samples=25000, batch_size=4, seq_len=512, epochs=1, base_model="mikeoxmaul/zmeeust-grapefruit"):
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
     tokenizer = AutoTokenizer.from_pretrained(base_model)
     tokenizer.pad_token_id = tokenizer.eos_token_id
@@ -173,9 +173,11 @@ def main(max_steps=-1, num_samples=25000, batch_size=4, seq_len=512, epochs=1, b
     )
 
     trainer.fit(model, train_dataloaders=train_dataloader)
-    model.model.save_pretrained(f"hf-checkpoints/llama-emails-{trainer.global_step:06d}")
-    tokenizer.save_pretrained(f"hf-checkpoints/llama-emails-{trainer.global_step:06d}")
+    hf_path = f"hf-checkpoints/llama-emails-{trainer.global_step:06d}")
+    model.model.save_pretrained(hf_path)
+    tokenizer.save_pretrained(hf_path)
     eval_model(model, tokenizer, is_chat=True)
+    return hf_path
 
 
 if __name__ == "__main__":

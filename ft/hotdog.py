@@ -343,7 +343,7 @@ def main(
     batch_size=32,
     seq_len=80,
     epochs=2,
-    base_model="mikeoxmaul/zmeeust-bc2l",
+    base_model="mikeoxmaul/zmeeust-grapefruit",
 ):
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
@@ -396,12 +396,14 @@ def main(
     eval_model(model, tok, split="val", verbose=True)
 
     trainer.fit(model, train_dataloaders=dl)
-    model.model.save_pretrained(f"hf-checkpoints/hotdog-sft-{trainer.global_step:06d}")
-    tok.save_pretrained(f"hf-checkpoints/hotdog-sft-{trainer.global_step:06d}")
+    hf_path = f"hf-checkpoints/hotdog-sft-{trainer.global_step:06d}")
+    model.model.save_pretrained(hf_path)
+    tokenizer.save_pretrained(hf_path)
 
     print("\nAfter training:")
     eval_model(model, tok, split="train", verbose=False)
     eval_model(model, tok, split="val", verbose=True)
+    return hf_path
 
 
 if __name__ == "__main__":
