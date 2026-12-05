@@ -4,6 +4,8 @@ import argparse
 import importlib
 from difflib import SequenceMatcher
 
+from lib import write_readme
+
 parser = argparse.ArgumentParser(prog="SLM experiments", description="Run SLM training")
 parser.add_argument("experiment", nargs="?")
 parser.add_argument("--max_steps")
@@ -66,3 +68,4 @@ if __name__ == "__main__":
         if v is not None
     }
     hf_path = main(**kwargs)
+    write_readme(hf_path, module, kwargs)
